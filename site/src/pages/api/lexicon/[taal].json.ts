@@ -3,10 +3,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { APIRoute } from "astro";
+import { toonWoordlaag } from "../../../lib/woordlaag";
 
 export function getStaticPaths() {
 	// greek.nl: Nederlandse glos en definitie (Dodson, vertaald), alleen voor nummers die al vertaald zijn
-	return [{ params: { taal: "greek" } }, { params: { taal: "hebrew" } }, { params: { taal: "greek.nl" } }];
+	// De Nederlandse laag staat alleen aan met PUBLIC_WOORDLAAG=true (zie lib/woordlaag.ts).
+	const paden = [{ params: { taal: "greek" } }, { params: { taal: "hebrew" } }];
+	return toonWoordlaag ? [...paden, { params: { taal: "greek.nl" } }] : paden;
 }
 
 export const GET: APIRoute = ({ params }) => {

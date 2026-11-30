@@ -4,6 +4,7 @@ import path from "node:path";
 import Base from "../layouts/Base.astro";
 import { laadGrondtekstHoofdstuk, zoekVindplaatsen } from "../lib/grondtekst";
 import type { Koppeling } from "../lib/vertalingtabs";
+import { toonWoordlaag } from "../lib/woordlaag";
 
 interface BoekInfo {
 	code: string;
@@ -84,7 +85,7 @@ for (const v of voorbeeldVerzen) {
 		berea: berea ? { tekst: berea.tekst, voetnoten: berea.voetnoten ?? [] } : null,
 		kjv: toonKjv ? (kjvPerVers.get(v.vers) ?? null) : null,
 		staten: toonKjv ? (statenPerVers.get(v.vers) ?? null) : null,
-		koppeling: berea?.koppeling ?? null,
+		koppeling: toonWoordlaag ? (berea?.koppeling ?? null) : null,
 		rtl: voorbeeldBoekInfo.testament === "ot",
 		grondtekst: gt ? gt.woorden.map((w) => w.tekst).join(" ") : null,
 		woorden: (gt?.woorden ?? []).map((w) => {

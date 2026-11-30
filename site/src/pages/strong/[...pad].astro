@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Base from "../../layouts/Base.astro";
+import { toonWoordlaag } from "../../lib/woordlaag";
 import { alleStrongNummers, alleVindplaatsen, laadLexiconItem, laadNlLexiconItem } from "../../lib/grondtekst";
 
 interface BoekInfo {
@@ -35,7 +36,7 @@ const van = (pagina - 1) * PER_PAGINA;
 const getoond = alle.slice(van, van + PER_PAGINA);
 const rtl = nummer.startsWith("H");
 const lexicon = laadLexiconItem(nummer);
-const nl = laadNlLexiconItem(nummer);
+const nl = toonWoordlaag ? laadNlLexiconItem(nummer) : null;
 const adres = (p: number) => (p === 1 ? `/strong/${nummer}` : `/strong/${nummer}/${p}`);
 
 // Per boek groeperen (de concordantie staat al in Bijbelvolgorde).

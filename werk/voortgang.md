@@ -10,10 +10,10 @@ Elke sessie begint met lezen van dit bestand.
 
 - [x] B1 Strong blijft de sleutel (bevestigd en vastgelegd 2026-11-17)
 - [ ] B2 Woordenboek door een model vertalen (besloten, in logboek)
-- [ ] B3 Nederlandse glos: **open**, formulering herschrijven voor Dodson, bevestigen bij start WP4
+- [x] B3 Nederlandse glos uit Dodson, 1–4 woorden (besloten 2026-11-30)
 - [ ] B4 KJV-weergaven stap voor stap vervangen (besloten, in logboek)
 - [x] B5 Claude koppelt, vertaler zet `gewogen` (bevestigd en vastgelegd 2026-11-17)
-- [ ] B6 Lemmagroepen: **open** tot WP5
+- [x] B6 Lemmagroepen uit Strongs verwijzingen, door script (besloten 2026-11-30)
 - [ ] B7 Alles vrij over te nemen (besloten, in logboek)
 - [ ] B8 Licenties nagekeken (besloten, in logboek)
 - [ ] B9 Hebreeuwse Strong-codering CC BY 4.0 (besloten, in logboek)
@@ -99,7 +99,7 @@ Overzichten voor de collega: `werk/overzicht/*.html` (één per hoofdstuk).
 
 ## 4. WP4 — Woordenboek (na WP3)
 
-- [ ] B3 bevestigen en herschrijven
+- [x] B3 bevestigd (2026-11-30)
 - [x] Dekking Dodson ten opzichte van RP2018 gemeten: alle 3.165 nummers gedekt (2026-11-20)
 - [x] `pipeline/scripts/maak-lexiconbrokken.js`
 - [x] `controleer-strong-vertaling.js` uitgebreid (glos 1–4 woorden, geen Engelse restwoorden, `bron_en`)
@@ -114,7 +114,7 @@ Brokken (aantal en grootte bepalen na de dekkingsmeting en de eerste vijf brokke
 
 ## 5. WP5 — Weergaven berekenen
 
-- [ ] B6 besluiten
+- [x] B6 besloten (2026-11-30)
 - [ ] `bereken-weergaven.js` over alle koppelingen
 - [ ] Normalisatie (hoofdletters samen, verbuigingen apart)
 - [ ] Uitvoer per Strong-nummer, per boek
