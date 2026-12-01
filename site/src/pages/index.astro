@@ -133,7 +133,7 @@ for (const v of voorbeeldVerzen) {
 			<div class="hero-inhoud">
 				<p class="hero-oog">Bijbelstudie vanuit de grondtekst</p>
 				<h1>Neem serieus wat er staat. En zie <span class="mark">waarom.</span></h1>
-				<p class="hero-tekst">Een Nederlandse vertaling rechtstreeks uit het Hebreeuws, Aramees en Grieks. Klik op een vers en zie bij elk woord de grondtekst.</p>
+				<p class="hero-tekst">Een Nederlandse vertaling rechtstreeks uit het Hebreeuws, Aramees en Grieks. {toonWoordlaag && " Klik op een vers en zie bij elk woord de grondtekst."}</p>
 				<div class="hero-knoppen">
 					<a class="pill-btn" href={`/${VOORBEELD_BOEK}/${VOORBEELD_HOOFDSTUK}`}>Lees {voorbeeldBoekInfo.naam_nl} {VOORBEELD_HOOFDSTUK}</a>
 					<a class="tweede" href="/over">Over dit project</a>
@@ -166,7 +166,7 @@ for (const v of voorbeeldVerzen) {
 		</select>
 	</nav>
 
-	<div id="home-verses">
+	<div id="home-verses" class:list={[!toonWoordlaag && "zonder-paneel"]}>
 		{voorbeeldVerzen.map((v) => (
 			<div class="vers" id={`vers-${v.vers}`} data-vers={v.vers}>
 				<div class="vers-hoofd">
@@ -188,7 +188,7 @@ for (const v of voorbeeldVerzen) {
 			<p class="breed-intro">Wie wil lezen, leest. Wie wil bestuderen, klikt door: van het woord naar de keuze, van de keuze naar de geschiedenis.</p>
 			<ol class="lagen">
 				<li class="laag" style="--streep: #5aa9d6"><span class="laag-nr">0</span><h3>Leestekst</h3><p>Schoon en rustig. Geen nummers in de tekst, geen kleuren.</p></li>
-				<li class="laag" style="--streep: #f2b632"><span class="laag-nr">1</span><h3>Woord</h3><p>Grondtekst, Strong-nummer en vindplaatsen elders in de Bijbel. Klik op een vers.</p></li>
+				<li class="laag" style="--streep: #f2b632"><span class="laag-nr">1</span><h3>Woord</h3><p>Grondtekst, Strong-nummer en vindplaatsen elders in de Bijbel.{toonWoordlaag && " Klik op een vers."}</p>{!toonWoordlaag && <span class="laag-tag">Tijdelijk niet beschikbaar</span>}</li>
 				<li class="laag" style="--streep: #f08a4b"><span class="laag-nr">2</span><h3>Beslissing</h3><p>Welke keuzes zijn gemaakt, welke alternatieven er waren, en waarom.</p><span class="laag-tag">In ontwikkeling</span></li>
 				<li class="laag" style="--streep: #232b4d"><span class="laag-nr">3</span><h3>Geschiedenis</h3><p>Elke versie met datum en reden, zodat te zien is wat er veranderd is.</p><span class="laag-tag">In ontwikkeling</span></li>
 			</ol>
@@ -253,8 +253,8 @@ for (const v of voorbeeldVerzen) {
 	</style>
 
 	<!-- Openingsanimatie: maximaal 3 keer, en niet meer zodra iemand een vers heeft geopend. -->
-	<script is:inline>
-		try {
+	<script is:inline define:vars={{ toonWoordlaag }}>
+		if (toonWoordlaag) try {
 			var geopend = localStorage.getItem("bb-vers-geopend") === "1";
 			var keer = parseInt(localStorage.getItem("bb-hint-keer") || "0", 10) || 0;
 			if (!geopend && keer < 3) {
@@ -328,7 +328,7 @@ for (const v of voorbeeldVerzen) {
 	</style>
 
 	<script type="application/json" id="boekenindex" set:html={JSON.stringify(index)} />
-	<script type="application/json" id="versdetail" set:html={JSON.stringify(versDetail)} />
+	<script type="application/json" id="versdetail" set:html={JSON.stringify(toonWoordlaag ? versDetail : {})} />
 
 	<script>
 		import { vulDetailPaneel, type VersDetail } from "../lib/vertalingtabs";
@@ -393,6 +393,7 @@ for (const v of voorbeeldVerzen) {
 		}
 
 		function initVersen() {
+			if (document.getElementById("home-verses")?.classList.contains("zonder-paneel")) return;
 			const el = document.getElementById("versdetail");
 			const versDetail: Record<string, VersDetail> = el
 				? JSON.parse(el.textContent || "{}")

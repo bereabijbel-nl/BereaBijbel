@@ -179,6 +179,7 @@ const volgende =
 		</select>
 	</nav>
 
+	{toonWoordlaag && (
 	<div class="weergave-rij">
 		<div class="weergave" role="group" aria-label="Weergave">
 			<button type="button" data-modus="lezen" aria-pressed="false">Lezen</button>
@@ -186,8 +187,9 @@ const volgende =
 		</div>
 		<span class="weergave-hint" id="weergave-hint">Klik op een vers voor de grondtekst.</span>
 	</div>
+	)}
 
-	<div id="chapter-verses">
+	<div id="chapter-verses" class:list={[!toonWoordlaag && "zonder-paneel"]}>
 		{verzen.map((v) => (
 			<div class="vers" id={`vers-${v.vers}`} data-vers={v.vers}>
 				<div class="vers-hoofd">
@@ -233,7 +235,7 @@ const volgende =
 	</style>
 
 	<script type="application/json" id="boekenindex" set:html={JSON.stringify(alleBoeken)} />
-	<script type="application/json" id="versdetail" set:html={JSON.stringify(versDetail)} />
+	<script type="application/json" id="versdetail" set:html={JSON.stringify(toonWoordlaag ? versDetail : {})} />
 
 	<script>
 		import { vulDetailPaneel, type VersDetail } from "../../lib/vertalingtabs";
@@ -299,6 +301,7 @@ const volgende =
 		}
 
 		function initVersen() {
+			if (document.getElementById("chapter-verses")?.classList.contains("zonder-paneel")) return;
 			const el = document.getElementById("versdetail");
 			const versDetail: Record<string, VersDetail> = el
 				? JSON.parse(el.textContent || "{}")
@@ -356,6 +359,7 @@ const volgende =
 
 		function initModus() {
 			const verzen = document.getElementById("chapter-verses");
+			if (verzen?.classList.contains("zonder-paneel")) return;
 			const hint = document.getElementById("weergave-hint");
 			const knoppen = document.querySelectorAll<HTMLButtonElement>(".weergave button");
 			if (!verzen) return;

@@ -274,6 +274,9 @@ const indexable = import.meta.env.PUBLIC_INDEXABLE === "true";
 				cursor: pointer;
 			}
 			.vers-hoofd:hover { background: var(--bg-soft); }
+			/* Zonder woordlaag is er geen paneel om te openen (zie lib/woordlaag.ts). */
+			.zonder-paneel .vers-hoofd { cursor: default; }
+			.zonder-paneel .vers-hoofd:hover { background: none; }
 			.vers.open { box-shadow: 0 0 0 1px var(--border); }
 			.vers.open .vers-hoofd { border-radius: 16px 16px 0 0; background: var(--bg-soft); }
 			.vnr {
